@@ -1,0 +1,62 @@
+﻿@model PokeMVC.Models.PokeListViewModel
+@{
+    ViewData["Title"] = "Pokédex";
+    var query = Context.Request.Query["q"].ToString();
+}
+
+<h1>Pokédex</h1>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input name="q" value="@query" class="form-control" placeholder="Buscar por nombre (ej. pikachu)" />
+        <button class="btn btn-primary" type="submit">Buscar</button>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var p in Model.Pokemons)
+    {
+        <div class="col-6 col-md-3 mb-4">
+            <div class="card h-100">
+                <img src="@p.ImageUrl" class="card-img-top" style="max-height:200px; object-fit:contain; background:#f8f9fa" alt="@p.Name" />
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-capitalize">@p.Name</h5>
+                    <p class="card-text">#@p.Id</p>
+                    <a href="@Url.Action("Details", "Pokemon", new { name = p.Name })" class="btn btn-outline-primary mt-auto">Ver detalle</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav>
+    <ul class="pagination">
+        @if (Model.Page > 1)
+        {
+            <li class="page-item">
+                <a class="page-link" href="@Url.Action("Index", new { page = Model.Page - 1, pageSize = Model.PageSize })">Anterior</a>
+            </li>
+        }
+        else
+        {
+            <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+        }
+
+        <li class="page-item disabled"><span class="page-link">Página @Model.Page</span></li>
+
+        @{
+            var maxPage = (int)System.Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+        }
+
+        @if (Model.Page < maxPage)
+        {
+            <li class="page-item">
+                <a class="page-link" href="@Url.Action("Index", new { page = Model.Page + 1, pageSize = Model.PageSize })">Siguiente</a>
+            </li>
+        }
+        else
+        {
+            <li class="page-item disabled"><span class="page-link">Siguiente</span></li>
+        }
+    </ul>
+</nav>

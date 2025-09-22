@@ -1,0 +1,43 @@
+﻿@model PokeMVC.Models.PokemonDetail
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@(Model.Sprites?.Other?.OfficialArtwork?.FrontDefault ?? Model.Sprites?.FrontDefault ?? $"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{Model.Id}.png")" class="img-fluid" style="background:#f8f9fa; padding:10px;" alt="@Model.Name" />
+    </div>
+    <div class="col-md-8">
+        <h1 class="text-capitalize">@Model.Name <small class="text-muted">#@Model.Id</small></h1>
+        <p>Altura: @Model.Height | Peso: @Model.Weight</p>
+
+        <h5>Tipos</h5>
+        <ul>
+            @foreach (var t in Model.Types)
+            {
+                <li class="text-capitalize">@t.Type.Name</li>
+            }
+        </ul>
+
+        <h5>Habilidades</h5>
+        <ul>
+            @foreach (var a in Model.Abilities)
+            {
+                <li class="text-capitalize">@a.Ability.Name @if (a.IsHidden) {
+                <span class="badge bg-secondary">Oculta</span>
+            }
+</li>
+                        }
+        </ul>
+
+        <h5>Movimientos (muestra los primeros 12)</h5>
+        <ul>
+            @foreach (var m in Model.Moves.Take(12))
+            {
+                <li class="text-capitalize">@m.Move.Name</li>
+            }
+        </ul>
+
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Pokemon")">Volver</a>
+    </div>
+</div>
